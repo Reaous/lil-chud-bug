@@ -1,14 +1,62 @@
 [gd_scene format=3 uid="uid://dvhfi0fn2jqc7"]
 
-[ext_resource type="Texture2D" uid="uid://esry16bvcybw" path="res://assests/background/1.jpg" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://c43hxuqhw8y6" path="res://assests/background+parallax/S-1/backgournd - Copy.png" id="2_tefeu"]
+[ext_resource type="Texture2D" uid="uid://craxoaxvjc3ba" path="res://assests/background+parallax/S-1/desk.png" id="3_o6xl0"]
+[ext_resource type="Script" uid="uid://dd25ewbqxl28t" path="res://scenes/camera_2d.gd" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bkpvp388g1srs" path="res://assests/background+parallax/S-1/lappy_real.png" id="3_tefeu"]
+[ext_resource type="Texture2D" uid="uid://dxnaqn6qlc0ul" path="res://assests/background+parallax/S-1/phone.png" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://cy0lmrjkbvnrk" path="res://assests/background+parallax/S-1/speajer.png" id="5_tipki"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_w7blf"]
+[sub_resource type="QuadMesh" id="QuadMesh_1thg2"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_hybqs"]
 
 [node name="Node2D" type="Node2D" unique_id=1508147872]
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1535132381]
-position = Vector2(-158, 320.99997)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=120740718]
+position = Vector2(380, 401)
+script = ExtResource("3_tbgi4")
+
+[node name="background" type="Parallax2D" parent="." unique_id=1338798110]
+scroll_scale = Vector2(0.9, 1)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="background" unique_id=736441905]
+position = Vector2(864, 43)
+rotation = -3.1415925
+scale = Vector2(3831.2136, 1505.4784)
+mesh = SubResource("QuadMesh_1thg2")
+texture = ExtResource("2_tefeu")
+
+[node name="desky" type="Parallax2D" parent="." unique_id=870376912]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="desky" unique_id=932233205]
+position = Vector2(977.99994, 698)
+rotation = -3.1415925
+scale = Vector2(2793.475, 990.3868)
+mesh = SubResource("QuadMesh_1thg2")
+texture = ExtResource("3_o6xl0")
+
+[node name="interactables" type="Parallax2D" parent="." unique_id=401972398]
+scale = Vector2(1.0002822, 1)
+scroll_scale = Vector2(1.1, 1)
+
+[node name="lappy" type="MeshInstance2D" parent="interactables" unique_id=186445932]
+position = Vector2(1505.4133, 304.19696)
 rotation = 3.1415927
-scale = Vector2(2748.864, 718.2717)
-mesh = SubResource("QuadMesh_w7blf")
-texture = ExtResource("1_o5qli")
+scale = Vector2(678.4145, 430.68387)
+mesh = SubResource("QuadMesh_hybqs")
+texture = ExtResource("3_tefeu")
+
+[node name="phone" type="MeshInstance2D" parent="interactables" unique_id=2119504892]
+position = Vector2(853.7591, 465)
+rotation = 3.1415927
+scale = Vector2(138.41284, 75.589584)
+mesh = SubResource("QuadMesh_hybqs")
+texture = ExtResource("4_o6xl0")
+
+[node name="speaker" type="MeshInstance2D" parent="interactables" unique_id=1289475212]
+position = Vector2(2553.2793, 332)
+rotation = 3.1415927
+scale = Vector2(308.0449, 259.1974)
+mesh = SubResource("QuadMesh_hybqs")
+texture = ExtResource("5_tipki")
